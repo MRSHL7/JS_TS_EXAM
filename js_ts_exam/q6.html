@@ -1,0 +1,33 @@
+<!-- // Create a baggage form with item name, weight and quantity. Using JavaScript,
+// validate that the name is not empty and the weight is a positive number, then store
+// the details in local storage. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baggage</title>
+</head>
+<body>
+    Item Name : <input type="text" id="name"><br><br>
+    Weight : <input type="number" id="weight"><br><br>
+    Quantity : <input type="number" id="quantity"><br><br>
+    <button type="submit" id=""b1>SUBMIT</button>
+    <script>
+        const b1 = document.getElementById("b1");
+        b1.addEventListener("onclick",()=>{
+            const name = document.getElementById("name").value;
+            const weight = document.getElementById("weight").value;
+            if(name.length<=0){
+                alert('Please Enter Name');
+            } else if(weight <= 0){
+                alert('Please Enter Weight in Positive Numbers');
+            } else{
+                alert('From Submitted');
+            }
+            const users = {name, weight};
+            localStorage.setItem("users", JSON.stringify(users));
+        })
+    </script>
+</body>
+</html>

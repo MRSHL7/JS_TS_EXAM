@@ -1,0 +1,40 @@
+<!-- Create a frequent flyer registration form with name, email and password. Using
+JavaScript, validate that the name has only alphabetic characters, the email format
+is valid, and the password has at least 8 characters with one uppercase letter, one
+lowercase letter and one digit. Store the name and email in local storage.-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Name : <input type="text" id="name"><br><br>
+    Email : <input type="email" id="email"><br><br>
+    Password : <input type="password" id="pass"><br><br>
+    <button type="submit" id=""b1>SUBMIT</button>
+    <script>
+        const b1 = document.getElementById("b1");
+        b1.addEventListener("onclick",()=>{
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("pass").value;
+            
+            const regName = /^[A-Za-z\s]+$/
+            const regEmail = /^[^\s@]+@[^\s@]+\.[^\s@]$/
+            const regPass = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}+$/
+
+            if(!name.test(regName)){
+                alert('Enter Valid Name');
+            } else if(!email.test(regEmail)){
+                alert('Enter valid email');
+            } else if(!password.test(regPass)){
+                alert('Enter valid password');
+            }
+            const users = {name, email};
+            localStorage.setItem("users", JSON.stringify(users));
+        })
+    </script>
+</body>
+</html>
